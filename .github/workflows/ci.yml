@@ -32,13 +32,9 @@ jobs:
       - name: Typecheck and build frontend
         run: npm run build
 
-      - name: Prepare empty resource placeholders for non-OCR tests
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path src-tauri/resources/ocr, src-tauri/resources/pdfium | Out-Null
-          New-Item -ItemType File -Force -Path src-tauri/resources/ocr/.keep, src-tauri/resources/pdfium/.keep | Out-Null
-
       - name: Run non-OCR Rust integration tests
+        env:
+          TAURI_CONFIG: '{"bundle":{"resources":[]}}'
         run: cargo test --manifest-path src-tauri/Cargo.toml --test integration_tests --test qa_milestone2_tests
         # Note: qa_milestone3_ocr_visual_tests requires staged local Tesseract + PDFium binaries
         # produced by scripts/fetch-local-ocr-assets.ps1 (not committed to Git).
