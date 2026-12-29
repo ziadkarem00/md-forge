@@ -1,0 +1,40 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/
+
+# Staged third-party native binaries (fetched via scripts/fetch-local-ocr-assets.ps1)
+src-tauri/resources/ocr/
+src-tauri/resources/pdfium/
+
+# Release artifacts & packaged binaries
+*.exe
+*.msi
+*.zip
+*.tgz
+*.tar.gz
+*.dll
+*.traineddata
+SHA256SUMS.txt
+
+# Local databases, caches, logs & secrets
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+
+# Temporary & OS files
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak

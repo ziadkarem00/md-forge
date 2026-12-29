@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="MD Forge">
+  <rect width="128" height="128" fill="#003366"/>
+  <rect x="10" y="10" width="108" height="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="64" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">MD</text>
+  <rect x="28" y="94" width="72" height="4" fill="#FFFFFF" fill-opacity="0.85"/>
+</svg>
