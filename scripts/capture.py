@@ -7,7 +7,7 @@ from PIL import Image
 dest=Path('capture')
 dest.mkdir(exist_ok=True)
 exe=Path('md-forge.exe').resolve()
-assert hashlib.sha256(exe.read_bytes()).hexdigest()=='76252fd331f2240fdaaa4953b52071aae10714512b159e6352f2d3024666aa913'
+assert hashlib.sha256(exe.read_bytes()).hexdigest()=='76252fd331f2240fdaa4953b52071aae10714512b159e6352f2d3024666aa913'
 sample=Path('D:/Demo/sample.csv')
 sample.parent.mkdir(exist_ok=True)
 shutil.copy('src-tauri/tests/fixtures/sample.csv',sample)
