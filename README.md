@@ -104,6 +104,17 @@ Markdown output produced by MD Forge (`clean` profile):
 | Q3 | Packager | 41 | OK |
 ```
 
+### Reproduce this conversion
+
+[Download sample.csv](src-tauri/tests/fixtures/sample.csv) or run the [pipeline test](src-tauri/tests/readme_csv.rs) from the repo root after the build prerequisites below.
+
+```powershell
+$env:TAURI_CONFIG = '{"bundle":{"resources":[]}}'
+cargo test --manifest-path src-tauri/Cargo.toml --test readme_csv -- --nocapture
+```
+
+In [Windows CI](https://github.com/ziadkarem00/md-forge/actions/workflows/ci.yml), expand **Verify and measure README conversion** for CPU, Rust version and raw timings. Each call checks the entire table after normalizing line endings and trimming outer whitespace. After one warm-up, the test reports the median and sample variance of 11 wall times for reading and converting the file in memory (Clean, text only, cl100k_base). This debug test excludes app startup, output writes and assertions. It measures a tiny warm input on a shared runner. It cannot predict desktop, OCR or large-file speed.
+
 ## Why Markdown for AI Workflows (and What It Does Not Guarantee)
 
 - **Easier inspection:** Unlike binary `.docx`, `.xlsx`, or `.pdf` files, converted Markdown lets you read, search, diff, edit, and verify exactly what text you paste or upload to Claude, Gemini, ChatGPT, or a local model.
