@@ -38,3 +38,10 @@ jobs:
         run: cargo test --manifest-path src-tauri/Cargo.toml --test integration_tests --test qa_milestone2_tests
         # Note: qa_milestone3_ocr_visual_tests requires staged local Tesseract + PDFium binaries
         # produced by scripts/fetch-local-ocr-assets.ps1 (not committed to Git).
+      - name: Verify and measure README conversion
+        env:
+          TAURI_CONFIG: '{"bundle":{"resources":[]}}'
+        run: |
+          rustc -V
+          (Get-CimInstance Win32_Processor).Name
+          cargo test --manifest-path src-tauri/Cargo.toml --test readme_csv -- --nocapture

@@ -1,0 +1,4 @@
+Quarter,Service,LatencyMs,Status
+Q1,Parser,14,OK
+Q2,OCR,3828,OK
+Q3,Packager,41,OK
