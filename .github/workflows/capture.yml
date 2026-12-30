@@ -14,7 +14,9 @@ jobs:
           persist-credentials: false
       - run: python -m pip install -q playwright pywinauto pillow
       - run: Invoke-WebRequest https://github.com/ziadkarem00/md-forge/releases/download/v1.1.0/md-forge.exe -OutFile md-forge.exe
-      - run: python scripts/capture.py
+      - run: |
+          Test-Path "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application"
+          python -X utf8 scripts/capture.py
       - uses: actions/upload-artifact@v4
         with:
           name: verified-capture

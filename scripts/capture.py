@@ -16,7 +16,8 @@ env=dict(os.environ,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-po
 proc=subprocess.Popen([str(exe)],env=env)
 try:
     with sync_playwright() as pw:
-        for _ in range(90):
+        for _ in range(14):
+            print('process',proc.poll(),[w.window_text()[:60] for w in Desktop(backend='win32').windows(process=proc.pid)],flush=True)
             try:
                 urllib.request.urlopen('http://127.0.0.1:9325/json/version',timeout=1)
                 break
